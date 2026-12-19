@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up - Claim Pilot</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+<main class="login">
+  <section class="l-left" style="justify-content:center">
+    <div>
+      <img src="assets/logo.svg" alt="" width="64" height="64">
+      <h1 style="margin-top:24px">Create your Claim Pilot account</h1>
+    </div>
+  </section>
+  <section class="l-right" style="justify-content:center">
+    <form class="l-form" id="signup-form">
+      <div class="l-head"><h2>Sign up</h2><p>Create an account to manage claims and policies.</p></div>
+      <div class="field"><label for="full-name">Full name</label><input class="input" id="full-name" required></div>
+      <div class="field"><label for="signup-email">Email</label><input class="input" id="signup-email" type="email" required></div>
+      <div class="field"><label for="signup-password">Password</label><input class="input" id="signup-password" type="password" minlength="8" required></div>
+      <p class="l-err" id="signup-error" role="alert"></p>
+      <button class="btn btn-primary l-submit" type="submit">Create account</button>
+      <p class="l-signup">Already have an account? <a href="login.html">Login</a></p>
+    </form>
+  </section>
+</main>
+<script src="js/icons.js"></script>
+<script src="js/api.js"></script>
+<script>
+document.getElementById('signup-form').addEventListener('submit', async function (event) {
+  event.preventDefault();
+  const name = document.getElementById('full-name').value.trim();
+  const email = document.getElementById('signup-email').value.trim();
+  const password = document.getElementById('signup-password').value;
+  const error = document.getElementById('signup-error');
+  if (!name || !email || password.length < 8) {
+    error.textContent = 'Enter your name, email and an 8-character password.';
+    return;
+  }
+  try {
+    if (window.Auth && window.Auth.register) await window.Auth.register(name, email, password, '');
+  } catch (authError) {
+    if (!String(authError.message || '').includes('Cannot reach')) {
+      error.textContent = authError.message;
+      return;
+    }
+  }
+  window.location.href = 'dashboard.html';
+});
+</script>
+</body>
+</html>
