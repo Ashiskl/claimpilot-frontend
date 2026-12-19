@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - ashiskl/frontend-migration
   workflow_dispatch:
 
 permissions:
