@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Claim Pilot</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+<main class="login">
+  <section class="l-left" aria-label="About Claim Pilot">
+    <span class="ring-deco" aria-hidden="true" style="right:-180px;top:-160px;width:520px;height:520px;border:1px solid rgba(255,255,255,.07)"></span>
+    <span class="ring-deco" aria-hidden="true" style="right:-90px;top:-70px;width:340px;height:340px;border:1px solid rgba(94,200,245,.16)"></span>
+    <a class="brand" href="login.html" style="position:relative"><span class="brand-mark"><i data-icon="logo"></i></span><span class="brand-name"></span></a>
+
+    <div style="display:flex;flex-direction:column;gap:28px;position:relative;max-width:620px">
+      <div class="big">CLAIMPILOT</div>
+      <h1>Your insurance claims, piloted from filing to settlement.</h1>
+      <p style="font-size:16px;color:#A9B4C6;max-width:520px">File a claim, upload documents and follow every step of its review — all in one secure place.</p>
+      <div class="glass journey" style="border-radius:24px">
+        <div class="row" style="justify-content:space-between">
+          <span style="font-size:13px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#A9B4C6">Claim journey</span>
+          <span id="j-status" style="font-size:13px;color:#7FD6F7" aria-hidden="true"></span>
+        </div>
+        <div class="j-row" id="j-row" aria-label="Claim journey: Filed, Under review, Settled" role="img"></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:28px;position:relative">
+      <div class="features">
+        <div><i data-icon="shield"></i>Encrypted document vault</div>
+        <div><i data-icon="bell"></i>Instant status updates</div>
+        <div><i data-icon="message"></i>Talk to a claims expert</div>
+      </div>
+      <div> </div>
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;font-size:13px;color:#8B97AB"><span>© Claim Pilot</span><span></span></div>
+    </div>
+  </section>
+
+  <section class="l-right" aria-label="Sign in">
+    <div class="l-top">
+      
+    </div>
+
+    <form class="l-form" id="login-form" novalidate>
+      <div class="l-head">
+        <h2>Login</h2>
+        <p>Sign in to manage your policies and claims.</p>
+      </div>
+
+      <div class="seg l-role" role="group" aria-label="Sign in as">
+        <button type="button" aria-pressed="true" data-role>Policyholder</button>
+        <button type="button" aria-pressed="false" data-role>Agent</button>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <div class="input-icon-wrap">
+          <input class="input" id="email" type="email" autocomplete="email" placeholder="Enter your Email"  aria-describedby="email-status">
+          <span class="input-status-ic" id="email-ic" aria-hidden="true"></span>
+        </div>
+        <div class="field-feedback" id="email-status" aria-live="polite"></div>
+      </div>
+
+      <div class="field">
+        <div class="l-field-head">
+          <label for="password">Password</label>
+          <a href="forgot-password.html">Forgot password?</a>
+        </div>
+        <div class="pw">
+          <input class="input" id="password" type="password" autocomplete="current-password" placeholder="Enter your password" aria-describedby="pw-rules">
+          <button type="button" id="pw-toggle" aria-label="Show password"><i data-icon="eye"></i></button>
+        </div>
+        <div class="pw-rules" id="pw-rules" aria-live="polite">
+          <span class="pw-rule" data-rule="len"><span class="rule-ic"><i data-icon="check"></i></span>8+ chars</span>
+          <span class="pw-rule" data-rule="upper"><span class="rule-ic"><i data-icon="check"></i></span>A–Z</span>
+          <span class="pw-rule" data-rule="lower"><span class="rule-ic"><i data-icon="check"></i></span>a–z</span>
+          <span class="pw-rule" data-rule="num"><span class="rule-ic"><i data-icon="check"></i></span>0–9</span>
+          <span class="pw-rule" data-rule="special"><span class="rule-ic"><i data-icon="check"></i></span>!@#$</span>
+        </div>
+      </div>
+
+      <div class="l-keep">
+        <span id="lbl-keep">Keep me signed in</span>
+        <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="lbl-keep" id="keep"></button>
+      </div>
+
+      <p class="l-err" id="login-err" role="alert"></p>
+
+      <button class="btn btn-primary l-submit" type="submit">Login</button>
+
+      <div class="or">or</div>
+
+      <button class="btn btn-ghost" type="button" id="otp">
+        <i data-icon="smartphone" class="icon-sm" style="color:var(--blue)"></i>
+        Login with mobile OTP
+      </button>
+
+      <p class="l-signup">Don’t have an account? <a href="signup.html">Sign up</a></p>
+    </form>
+
+    <div class="l-footer">
+      <i data-icon="lock" class="icon-sm"></i>
+      <span>Your data is protected with end-to-end encryption.</span>
+    </div>
+  </section>
+</main>
+
+<script src="js/icons.js"></script>
+<script src="js/api.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
